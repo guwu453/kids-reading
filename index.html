@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#57c98a">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<!-- iOS 添加到主屏幕后全屏运行 -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="小树苗">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>小树苗英语跟读 · Kids Read Along</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- 背景装饰 -->
+<div class="bg-decor" aria-hidden="true">
+  <span class="cloud c1">☁️</span><span class="cloud c2">☁️</span>
+  <span class="cloud c3">☁️</span><span class="sun">☀️</span>
+</div>
+
+<div id="app">
+
+  <!-- ============ 书架页 ============ -->
+  <section id="shelf" class="page active">
+    <header class="shelf-header">
+      <div class="brand">
+        <div class="brand-logo">🌱</div>
+        <div>
+          <h1>小树苗英语跟读</h1>
+          <p class="brand-sub">Read along, little tree!</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="toggleTransGlobal" title="显示/隐藏中文">中</button>
+        <button class="icon-btn" id="openSettings" title="设置">⚙️</button>
+      </div>
+    </header>
+
+    <div class="shelf-body">
+      <div class="welcome">
+        <h2>选一本书，开始跟读吧！</h2>
+        <p>先听一听，再自己读一读，读得好会有小星星哦 ⭐</p>
+      </div>
+
+      <div class="install-tip hidden" id="installTip">
+        <span class="tip-ico">📲</span>
+        <span id="installTipText">把这个软件添加到主屏幕，用起来更方便哦！</span>
+        <button class="tip-close" id="installTipClose">✕</button>
+      </div>
+
+      <div class="book-grid" id="bookGrid"></div>
+
+      <div class="shelf-stats" id="shelfStats"></div>
+    </div>
+  </section>
+
+  <!-- ============ 阅读页 ============ -->
+  <section id="reader" class="page">
+    <header class="reader-header">
+      <button class="back-btn" id="backToShelf">‹ 书架</button>
+      <div class="reader-title">
+        <strong id="readerBookTitle">Book</strong>
+        <span id="readerBookZh"></span>
+      </div>
+      <div class="star-total" title="我的星星">⭐ <span id="starCount">0</span></div>
+    </header>
+
+    <div class="progress-wrap">
+      <div class="progress-dots" id="progressDots"></div>
+      <div class="page-indicator" id="pageIndicator">第 1 / 8 页</div>
+    </div>
+
+    <div class="reader-main">
+      <div class="picture-panel">
+        <img id="pageImage" src="" alt="绘本插图">
+        <div class="cheer-bubble" id="cheerBubble"></div>
+      </div>
+
+      <div class="text-panel">
+        <div class="sentence-card">
+          <div class="hint-line" id="hintLine">听一听这句话怎么说 👇</div>
+          <div class="sentence" id="sentence" lang="en"></div>
+          <div class="translation" id="translation"></div>
+          <div class="key-word" id="keyWord"></div>
+        </div>
+
+        <div class="action-row">
+          <button class="action-btn listen" id="btnListen">
+            <span class="ico">🔊</span><span>听一听</span>
+          </button>
+          <button class="action-btn record" id="btnRecord">
+            <span class="ico">🎤</span><span>我来跟读</span>
+          </button>
+        </div>
+
+        <!-- 跟读面板 -->
+        <div class="record-panel" id="recordPanel">
+          <div class="record-status" id="recordStatus">准备好了吗？点下面的按钮开始朗读</div>
+          <div class="record-controls">
+            <button class="mic-btn" id="micBtn" title="录音"><span>🎤</span></button>
+            <button class="mini-btn play-back hidden" id="playBack" title="听我的录音">🔁 听我的</button>
+            <button class="mini-btn grade-btn hidden" id="gradeBtn" title="给我评分">⭐ 评一评</button>
+          </div>
+          <div class="recognized" id="recognized"></div>
+          <div class="wave" id="wave" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="reader-footer">
+      <button class="nav-btn" id="prevPage">‹ 上一页</button>
+      <button class="auto-btn" id="autoPlay">▶ 读全书</button>
+      <button class="nav-btn" id="nextPage">下一页 ›</button>
+    </footer>
+  </section>
+
+  <!-- ============ 设置弹窗 ============ -->
+  <div class="modal-mask hidden" id="settingsModal">
+    <div class="modal">
+      <button class="modal-close" id="closeSettings">✕</button>
+      <h2>⚙️ 设置</h2>
+
+      <div class="setting-row">
+        <label>朗读语速</label>
+        <div class="seg" id="rateSeg">
+          <button data-rate="0.7">慢</button>
+          <button data-rate="0.9" class="on">适中</button>
+          <button data-rate="1.1">快</button>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <label>显示中文翻译</label>
+        <label class="switch"><input type="checkbox" id="transSwitch" checked><span class="slider"></span></label>
+      </div>
+
+      <div class="setting-row">
+        <label>朗读声音</label>
+        <select id="voiceSelect"></select>
+      </div>
+
+      <div class="setting-row danger">
+        <label>重置学习进度</label>
+        <button class="reset-btn" id="resetProgress">重置</button>
+      </div>
+
+      <p class="modal-note">提示：录音功能需要允许使用麦克风。建议用 Chrome 或 Edge 浏览器，效果最佳。</p>
+    </div>
+  </div>
+
+  <!-- ============ 奖励弹层 ============ -->
+  <div class="reward-layer hidden" id="rewardLayer">
+    <div class="reward-card">
+      <div class="reward-stars" id="rewardStars">⭐⭐⭐</div>
+      <div class="reward-title" id="rewardTitle">读得真棒！</div>
+      <div class="reward-sub" id="rewardSub">继续加油！</div>
+      <button class="reward-ok" id="rewardOk">好耶！</button>
+      <div class="confetti" id="confetti"></div>
+    </div>
+  </div>
+
+  <!-- 轻提示 -->
+  <div class="toast" id="toast"></div>
+
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script>
+  // 注册离线缓存（发布后可用，手机号可添加到主屏幕离线使用）
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+</script>
+</body>
+</html>
