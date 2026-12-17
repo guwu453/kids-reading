@@ -1,8 +1,9 @@
 /* ============================================================
- * 数据文件：两本 Reading A-Z A 级绘本的内容
- * 来源：
- *   A-16 Shapes in Nature  (Written by Rus Buyok)
- *   A-17 Spring and Fall   (Written by Gabriel Harper)
+ * 数据文件：Reading A-Z 分级绘本内容（共 24 本，192 页）
+ *   AA 级 10 本：plant/birds/fall/jungle/nap/winter/eggs/ocean/chicken/rainfair
+ *   A 级 14 本：shapes/spring/maria/carlos/bedtime/bake/rain/insect/
+ *              snake/rabbits/icolor/bird/halloween/places
+ * 每页含原版英文句子、中文翻译、重点词与鼓励语。
  * ============================================================ */
 
 
@@ -1096,6 +1097,786 @@ const BOOKS = [
         key: "horse",
         keyZh: "马",
         cheer: "骑马真威风！"
+      }
+    ]
+  },
+  {
+    id: "plant",
+    title: "The Plant",
+    titleZh: "植物",
+    author: "Katalina Page",
+    level: 'aa',
+    cover: "assets/plant-cover.jpg",
+    accent: "#5cb85c",
+    color: "#eef9ee",
+    intro: "看一颗种子怎么长成植物。",
+    words: ["dirt", "shovel", "hole", "seed", "rain", "sunshine", "baby plant", "plant"],
+    pages: [
+      {
+        img: "assets/plant-01.jpg",
+        text: "The dirt.",
+        zh: "泥土。",
+        key: "dirt",
+        keyZh: "泥土",
+        cheer: "黑黑的泥土！"
+      },
+      {
+        img: "assets/plant-02.jpg",
+        text: "The shovel.",
+        zh: "铲子。",
+        key: "shovel",
+        keyZh: "铲子",
+        cheer: "用铲子挖土！"
+      },
+      {
+        img: "assets/plant-03.jpg",
+        text: "The hole.",
+        zh: "洞。",
+        key: "hole",
+        keyZh: "洞",
+        cheer: "挖一个洞！"
+      },
+      {
+        img: "assets/plant-04.jpg",
+        text: "The seed.",
+        zh: "种子。",
+        key: "seed",
+        keyZh: "种子",
+        cheer: "小小的种子！"
+      },
+      {
+        img: "assets/plant-05.jpg",
+        text: "The rain.",
+        zh: "雨。",
+        key: "rain",
+        keyZh: "雨",
+        cheer: "下雨啦！"
+      },
+      {
+        img: "assets/plant-06.jpg",
+        text: "The sunshine.",
+        zh: "阳光。",
+        key: "sunshine",
+        keyZh: "阳光",
+        cheer: "暖暖的阳光！"
+      },
+      {
+        img: "assets/plant-07.jpg",
+        text: "The baby plant.",
+        zh: "小苗。",
+        key: "baby plant",
+        keyZh: "小苗",
+        cheer: "小苗发芽啦！"
+      },
+      {
+        img: "assets/plant-08.jpg",
+        text: "The plant.",
+        zh: "植物。",
+        key: "plant",
+        keyZh: "植物",
+        cheer: "长成植物啦！"
+      }
+    ]
+  },
+  {
+    id: "birds",
+    title: "These Birds",
+    titleZh: "这些鸟",
+    author: "Racheal Rice",
+    level: 'aa',
+    cover: "assets/birds-cover.jpg",
+    accent: "#e67e22",
+    color: "#fff4e8",
+    intro: "认识各种各样的鸟。",
+    words: ["doves", "hawks", "crows", "owls", "eagles", "geese", "turkeys", "birds"],
+    pages: [
+      {
+        img: "assets/birds-01.jpg",
+        text: "These doves.",
+        zh: "这些是鸽子。",
+        key: "doves",
+        keyZh: "鸽子",
+        cheer: "鸽子在飞！"
+      },
+      {
+        img: "assets/birds-02.jpg",
+        text: "These hawks.",
+        zh: "这些是老鹰。",
+        key: "hawks",
+        keyZh: "老鹰",
+        cheer: "老鹰好威风！"
+      },
+      {
+        img: "assets/birds-03.jpg",
+        text: "These crows.",
+        zh: "这些是乌鸦。",
+        key: "crows",
+        keyZh: "乌鸦",
+        cheer: "黑黑的乌鸦！"
+      },
+      {
+        img: "assets/birds-04.jpg",
+        text: "These owls.",
+        zh: "这些是猫头鹰。",
+        key: "owls",
+        keyZh: "猫头鹰",
+        cheer: "猫头鹰的眼睛圆圆的！"
+      },
+      {
+        img: "assets/birds-05.jpg",
+        text: "These eagles.",
+        zh: "这些是鹰。",
+        key: "eagles",
+        keyZh: "鹰",
+        cheer: "鹰飞得好高！"
+      },
+      {
+        img: "assets/birds-06.jpg",
+        text: "These geese.",
+        zh: "这些是鹅。",
+        key: "geese",
+        keyZh: "鹅",
+        cheer: "大白鹅！"
+      },
+      {
+        img: "assets/birds-07.jpg",
+        text: "These turkeys.",
+        zh: "这些是火鸡。",
+        key: "turkeys",
+        keyZh: "火鸡",
+        cheer: "火鸡真漂亮！"
+      },
+      {
+        img: "assets/birds-08.jpg",
+        text: "These birds.",
+        zh: "这些都是鸟。",
+        key: "birds",
+        keyZh: "鸟",
+        cheer: "原来都是鸟呀！"
+      }
+    ]
+  },
+  {
+    id: "fall",
+    title: "It Is Fall",
+    titleZh: "秋天到了",
+    author: "Ty Allison",
+    level: 'aa',
+    cover: "assets/fall-cover.jpg",
+    accent: "#d35400",
+    color: "#fff2e6",
+    intro: "秋天里能看到什么？",
+    words: ["leaf", "apple", "acorn", "corn", "pumpkin", "rake", "moon", "jacket"],
+    pages: [
+      {
+        img: "assets/fall-01.jpg",
+        text: "The leaf.",
+        zh: "叶子。",
+        key: "leaf",
+        keyZh: "叶子",
+        cheer: "落叶啦！"
+      },
+      {
+        img: "assets/fall-02.jpg",
+        text: "The apple.",
+        zh: "苹果。",
+        key: "apple",
+        keyZh: "苹果",
+        cheer: "红红的苹果！"
+      },
+      {
+        img: "assets/fall-03.jpg",
+        text: "The acorn.",
+        zh: "橡果。",
+        key: "acorn",
+        keyZh: "橡果",
+        cheer: "小小的橡果！"
+      },
+      {
+        img: "assets/fall-04.jpg",
+        text: "The corn.",
+        zh: "玉米。",
+        key: "corn",
+        keyZh: "玉米",
+        cheer: "金黄的玉米！"
+      },
+      {
+        img: "assets/fall-05.jpg",
+        text: "The pumpkin.",
+        zh: "南瓜。",
+        key: "pumpkin",
+        keyZh: "南瓜",
+        cheer: "大南瓜！"
+      },
+      {
+        img: "assets/fall-06.jpg",
+        text: "The rake.",
+        zh: "耙子。",
+        key: "rake",
+        keyZh: "耙子",
+        cheer: "用耙子扫落叶！"
+      },
+      {
+        img: "assets/fall-07.jpg",
+        text: "The moon.",
+        zh: "月亮。",
+        key: "moon",
+        keyZh: "月亮",
+        cheer: "圆圆的月亮！"
+      },
+      {
+        img: "assets/fall-08.jpg",
+        text: "The jacket.",
+        zh: "夹克衫。",
+        key: "jacket",
+        keyZh: "夹克",
+        cheer: "穿上外套啦！"
+      }
+    ]
+  },
+  {
+    id: "jungle",
+    title: "Jungle Friends",
+    titleZh: "丛林朋友",
+    author: "Anthony Curran",
+    level: 'aa',
+    cover: "assets/jungle-cover.jpg",
+    accent: "#27ae60",
+    color: "#eafaf0",
+    intro: "丛林里住着哪些动物朋友？",
+    words: ["bats", "birds", "monkeys", "frogs", "tigers", "snakes", "ants", "friends"],
+    pages: [
+      {
+        img: "assets/jungle-01.jpg",
+        text: "Bat friends.",
+        zh: "蝙蝠朋友。",
+        key: "bats",
+        keyZh: "蝙蝠",
+        cheer: "蝙蝠朋友！"
+      },
+      {
+        img: "assets/jungle-02.jpg",
+        text: "Bird friends.",
+        zh: "小鸟朋友。",
+        key: "birds",
+        keyZh: "鸟",
+        cheer: "小鸟朋友！"
+      },
+      {
+        img: "assets/jungle-03.jpg",
+        text: "Monkey friends.",
+        zh: "猴子朋友。",
+        key: "monkeys",
+        keyZh: "猴子",
+        cheer: "调皮的猴子朋友！"
+      },
+      {
+        img: "assets/jungle-04.jpg",
+        text: "Frog friends.",
+        zh: "青蛙朋友。",
+        key: "frogs",
+        keyZh: "青蛙",
+        cheer: "呱呱叫的朋友！"
+      },
+      {
+        img: "assets/jungle-05.jpg",
+        text: "Tiger friends.",
+        zh: "老虎朋友。",
+        key: "tigers",
+        keyZh: "老虎",
+        cheer: "威武的老虎朋友！"
+      },
+      {
+        img: "assets/jungle-06.jpg",
+        text: "Snake friends.",
+        zh: "蛇朋友。",
+        key: "snakes",
+        keyZh: "蛇",
+        cheer: "长长的蛇朋友！"
+      },
+      {
+        img: "assets/jungle-07.jpg",
+        text: "Ant friends.",
+        zh: "蚂蚁朋友。",
+        key: "ants",
+        keyZh: "蚂蚁",
+        cheer: "小小的蚂蚁朋友！"
+      },
+      {
+        img: "assets/jungle-08.jpg",
+        text: "Jungle friends.",
+        zh: "丛林朋友们。",
+        key: "friends",
+        keyZh: "朋友",
+        cheer: "丛林里的好朋友！"
+      }
+    ]
+  },
+  {
+    id: "nap",
+    title: "Animals Nap",
+    titleZh: "动物午睡",
+    author: "Lana Temór",
+    level: 'aa',
+    cover: "assets/nap-cover.jpg",
+    accent: "#8e6fb0",
+    color: "#f4eefb",
+    intro: "动物们是怎么睡觉的？",
+    words: ["dog", "bat", "horse", "bird", "lizard", "fish", "giraffe", "baby"],
+    pages: [
+      {
+        img: "assets/nap-01.jpg",
+        text: "A dog naps.",
+        zh: "小狗在打盹。",
+        key: "dog",
+        keyZh: "狗",
+        cheer: "小狗睡香香！"
+      },
+      {
+        img: "assets/nap-02.jpg",
+        text: "A bat naps.",
+        zh: "蝙蝠在打盹。",
+        key: "bat",
+        keyZh: "蝙蝠",
+        cheer: "蝙蝠倒着睡！"
+      },
+      {
+        img: "assets/nap-03.jpg",
+        text: "A horse naps.",
+        zh: "马在打盹。",
+        key: "horse",
+        keyZh: "马",
+        cheer: "马儿站着睡！"
+      },
+      {
+        img: "assets/nap-04.jpg",
+        text: "A bird naps.",
+        zh: "小鸟在打盹。",
+        key: "bird",
+        keyZh: "鸟",
+        cheer: "小鸟闭眼啦！"
+      },
+      {
+        img: "assets/nap-05.jpg",
+        text: "A lizard naps.",
+        zh: "蜥蜴在打盹。",
+        key: "lizard",
+        keyZh: "蜥蜴",
+        cheer: "蜥蜴晒太阳睡！"
+      },
+      {
+        img: "assets/nap-06.jpg",
+        text: "A fish naps.",
+        zh: "鱼在打盹。",
+        key: "fish",
+        keyZh: "鱼",
+        cheer: "鱼儿睁眼睡！"
+      },
+      {
+        img: "assets/nap-07.jpg",
+        text: "A giraffe naps.",
+        zh: "长颈鹿在打盹。",
+        key: "giraffe",
+        keyZh: "长颈鹿",
+        cheer: "长颈鹿睡得少！"
+      },
+      {
+        img: "assets/nap-08.jpg",
+        text: "A baby naps.",
+        zh: "宝宝在打盹。",
+        key: "baby",
+        keyZh: "宝宝",
+        cheer: "宝宝睡香香！"
+      }
+    ]
+  },
+  {
+    id: "winter",
+    title: "Winter",
+    titleZh: "冬天",
+    author: "Vic Moors",
+    level: 'aa',
+    cover: "assets/winter-cover.jpg",
+    accent: "#3498db",
+    color: "#eaf5ff",
+    intro: "冬天有什么好玩的？",
+    words: ["snow", "ice skates", "sled", "snowman", "mittens", "coat", "fire", "winter"],
+    pages: [
+      {
+        img: "assets/winter-01.jpg",
+        text: "The snow.",
+        zh: "雪。",
+        key: "snow",
+        keyZh: "雪",
+        cheer: "下雪啦！"
+      },
+      {
+        img: "assets/winter-02.jpg",
+        text: "The ice skates.",
+        zh: "冰鞋。",
+        key: "ice skates",
+        keyZh: "冰鞋",
+        cheer: "去滑冰！"
+      },
+      {
+        img: "assets/winter-03.jpg",
+        text: "The sled.",
+        zh: "雪橇。",
+        key: "sled",
+        keyZh: "雪橇",
+        cheer: "坐雪橇真好玩！"
+      },
+      {
+        img: "assets/winter-04.jpg",
+        text: "The snowman.",
+        zh: "雪人。",
+        key: "snowman",
+        keyZh: "雪人",
+        cheer: "堆雪人啦！"
+      },
+      {
+        img: "assets/winter-05.jpg",
+        text: "The mittens.",
+        zh: "连指手套。",
+        key: "mittens",
+        keyZh: "手套",
+        cheer: "戴上暖暖的手套！"
+      },
+      {
+        img: "assets/winter-06.jpg",
+        text: "The coat.",
+        zh: "外套。",
+        key: "coat",
+        keyZh: "外套",
+        cheer: "穿厚外套！"
+      },
+      {
+        img: "assets/winter-07.jpg",
+        text: "The fire.",
+        zh: "火。",
+        key: "fire",
+        keyZh: "火",
+        cheer: "烤火真暖和！"
+      },
+      {
+        img: "assets/winter-08.jpg",
+        text: "The winter.",
+        zh: "冬天。",
+        key: "winter",
+        keyZh: "冬天",
+        cheer: "冬天真好玩！"
+      }
+    ]
+  },
+  {
+    id: "eggs",
+    title: "Colorful Eggs",
+    titleZh: "彩色的蛋",
+    author: "Katie Anderson",
+    level: 'aa',
+    cover: "assets/eggs-cover.jpg",
+    accent: "#e84393",
+    color: "#fff0f7",
+    intro: "这些彩蛋都有哪些颜色？",
+    words: ["red", "yellow", "pink", "purple", "orange", "green", "blue", "colorful"],
+    pages: [
+      {
+        img: "assets/eggs-01.jpg",
+        text: "A red egg.",
+        zh: "一个红色的蛋。",
+        key: "red",
+        keyZh: "红色",
+        cheer: "红红的蛋！"
+      },
+      {
+        img: "assets/eggs-02.jpg",
+        text: "A yellow egg.",
+        zh: "一个黄色的蛋。",
+        key: "yellow",
+        keyZh: "黄色",
+        cheer: "黄黄的蛋！"
+      },
+      {
+        img: "assets/eggs-03.jpg",
+        text: "A pink egg.",
+        zh: "一个粉色的蛋。",
+        key: "pink",
+        keyZh: "粉色",
+        cheer: "粉粉的蛋！"
+      },
+      {
+        img: "assets/eggs-04.jpg",
+        text: "A purple egg.",
+        zh: "一个紫色的蛋。",
+        key: "purple",
+        keyZh: "紫色",
+        cheer: "紫紫的蛋！"
+      },
+      {
+        img: "assets/eggs-05.jpg",
+        text: "An orange egg.",
+        zh: "一个橙色的蛋。",
+        key: "orange",
+        keyZh: "橙色",
+        cheer: "橙橙的蛋！"
+      },
+      {
+        img: "assets/eggs-06.jpg",
+        text: "A green egg.",
+        zh: "一个绿色的蛋。",
+        key: "green",
+        keyZh: "绿色",
+        cheer: "绿绿的蛋！"
+      },
+      {
+        img: "assets/eggs-07.jpg",
+        text: "A blue egg.",
+        zh: "一个蓝色的蛋。",
+        key: "blue",
+        keyZh: "蓝色",
+        cheer: "蓝蓝的蛋！"
+      },
+      {
+        img: "assets/eggs-08.jpg",
+        text: "A colorful egg.",
+        zh: "一个彩色的蛋。",
+        key: "colorful",
+        keyZh: "彩色",
+        cheer: "五颜六色真好看！"
+      }
+    ]
+  },
+  {
+    id: "ocean",
+    title: "The Ocean",
+    titleZh: "海洋",
+    author: "Katalina Page",
+    level: 'aa',
+    cover: "assets/ocean-cover.jpg",
+    accent: "#0984e3",
+    color: "#e8f4ff",
+    intro: "大海里都有什么？",
+    words: ["water", "sand", "coral", "seaweed", "fish", "crab", "starfish", "ocean"],
+    pages: [
+      {
+        img: "assets/ocean-01.jpg",
+        text: "The water.",
+        zh: "海水。",
+        key: "water",
+        keyZh: "水",
+        cheer: "蓝蓝的海水！"
+      },
+      {
+        img: "assets/ocean-02.jpg",
+        text: "The sand.",
+        zh: "沙子。",
+        key: "sand",
+        keyZh: "沙子",
+        cheer: "金色的沙滩！"
+      },
+      {
+        img: "assets/ocean-03.jpg",
+        text: "The coral.",
+        zh: "珊瑚。",
+        key: "coral",
+        keyZh: "珊瑚",
+        cheer: "漂亮的珊瑚！"
+      },
+      {
+        img: "assets/ocean-04.jpg",
+        text: "The seaweed.",
+        zh: "海草。",
+        key: "seaweed",
+        keyZh: "海草",
+        cheer: "摇摇摆摆的海草！"
+      },
+      {
+        img: "assets/ocean-05.jpg",
+        text: "The fish.",
+        zh: "鱼。",
+        key: "fish",
+        keyZh: "鱼",
+        cheer: "鱼儿游来游去！"
+      },
+      {
+        img: "assets/ocean-06.jpg",
+        text: "The crab.",
+        zh: "螃蟹。",
+        key: "crab",
+        keyZh: "螃蟹",
+        cheer: "横着走的螃蟹！"
+      },
+      {
+        img: "assets/ocean-07.jpg",
+        text: "The starfish.",
+        zh: "海星。",
+        key: "starfish",
+        keyZh: "海星",
+        cheer: "五角星一样的海星！"
+      },
+      {
+        img: "assets/ocean-08.jpg",
+        text: "The ocean.",
+        zh: "海洋。",
+        key: "ocean",
+        keyZh: "海洋",
+        cheer: "大海真辽阔！"
+      }
+    ]
+  },
+  {
+    id: "chicken",
+    title: "The Chicken",
+    titleZh: "鸡",
+    author: "Racheal Rice",
+    level: 'aa',
+    cover: "assets/chicken-cover.jpg",
+    accent: "#e17055",
+    color: "#fff0e8",
+    intro: "小鸡身上都有什么？",
+    words: ["chicken", "beak", "feathers", "wings", "tail", "legs", "feet", "eggs"],
+    pages: [
+      {
+        img: "assets/chicken-01.jpg",
+        text: "The chicken.",
+        zh: "鸡。",
+        key: "chicken",
+        keyZh: "鸡",
+        cheer: "一只小鸡！"
+      },
+      {
+        img: "assets/chicken-02.jpg",
+        text: "The beak.",
+        zh: "喙。",
+        key: "beak",
+        keyZh: "喙",
+        cheer: "尖尖的嘴巴！"
+      },
+      {
+        img: "assets/chicken-03.jpg",
+        text: "The feathers.",
+        zh: "羽毛。",
+        key: "feathers",
+        keyZh: "羽毛",
+        cheer: "软软的羽毛！"
+      },
+      {
+        img: "assets/chicken-04.jpg",
+        text: "The wings.",
+        zh: "翅膀。",
+        key: "wings",
+        keyZh: "翅膀",
+        cheer: "拍拍翅膀！"
+      },
+      {
+        img: "assets/chicken-05.jpg",
+        text: "The tail.",
+        zh: "尾巴。",
+        key: "tail",
+        keyZh: "尾巴",
+        cheer: "翘翘的尾巴！"
+      },
+      {
+        img: "assets/chicken-06.jpg",
+        text: "The legs.",
+        zh: "腿。",
+        key: "legs",
+        keyZh: "腿",
+        cheer: "细细的腿！"
+      },
+      {
+        img: "assets/chicken-07.jpg",
+        text: "The feet.",
+        zh: "脚。",
+        key: "feet",
+        keyZh: "脚",
+        cheer: "小鸡的脚！"
+      },
+      {
+        img: "assets/chicken-08.jpg",
+        text: "The eggs.",
+        zh: "蛋。",
+        key: "eggs",
+        keyZh: "蛋",
+        cheer: "鸡下蛋啦！"
+      }
+    ]
+  },
+  {
+    id: "rainfair",
+    title: "Rain on Fairyland",
+    titleZh: "仙子国的雨",
+    author: "Harriet Rosenbloom",
+    level: 'aa',
+    cover: "assets/rainfair-cover.jpg",
+    accent: "#6c8ebf",
+    color: "#eef2fa",
+    intro: "雨点落在仙子国的哪里？",
+    words: ["fairies", "flowers", "bugs", "leaves", "rocks", "animals", "water", "roofs"],
+    pages: [
+      {
+        img: "assets/rainfair-01.jpg",
+        text: "Rain on fairies.",
+        zh: "雨落在仙子身上。",
+        key: "fairies",
+        keyZh: "仙子",
+        cheer: "小雨滴！"
+      },
+      {
+        img: "assets/rainfair-02.jpg",
+        text: "Rain on flowers.",
+        zh: "雨落在花朵上。",
+        key: "flowers",
+        keyZh: "花朵",
+        cheer: "花儿喝水啦！"
+      },
+      {
+        img: "assets/rainfair-03.jpg",
+        text: "Rain on bugs.",
+        zh: "雨落在小虫上。",
+        key: "bugs",
+        keyZh: "小虫",
+        cheer: "小虫躲雨！"
+      },
+      {
+        img: "assets/rainfair-04.jpg",
+        text: "Rain on leaves.",
+        zh: "雨落在叶子上。",
+        key: "leaves",
+        keyZh: "叶子",
+        cheer: "叶子绿油油！"
+      },
+      {
+        img: "assets/rainfair-05.jpg",
+        text: "Rain on rocks.",
+        zh: "雨落在石头上。",
+        key: "rocks",
+        keyZh: "石头",
+        cheer: "石头湿啦！"
+      },
+      {
+        img: "assets/rainfair-06.jpg",
+        text: "Rain on animals.",
+        zh: "雨落在动物身上。",
+        key: "animals",
+        keyZh: "动物",
+        cheer: "动物们淋雨啦！"
+      },
+      {
+        img: "assets/rainfair-07.jpg",
+        text: "Rain on water.",
+        zh: "雨落进水里。",
+        key: "water",
+        keyZh: "水",
+        cheer: "水面泛起波纹！"
+      },
+      {
+        img: "assets/rainfair-08.jpg",
+        text: "Rain on roofs.",
+        zh: "雨落在屋顶上。",
+        key: "roofs",
+        keyZh: "屋顶",
+        cheer: "滴答滴答！"
       }
     ]
   }

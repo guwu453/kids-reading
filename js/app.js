@@ -7,6 +7,7 @@ const $$ = (s) => Array.from(document.querySelectorAll(s));
 
 const state = {
   book: null,          // 当前 BOOKS[i]
+  level: 'all',        // 书架级别筛选：all / aa / A
   pageIndex: 0,
   rate: 0.9,
   showTrans: true,
@@ -104,10 +105,34 @@ function speak(text, { rate = state.rate, onBoundary = null, onEnd = null } = {}
 function speakWord(word) { speak(word, { rate: Math.min(state.rate, 0.85) }); }
 
 /* ---------- 书架页 ---------- */
+/* ---------- 书架：级别筛选 + 渲染 ---------- */
+const LEVELS = [
+  { key: 'all', label: '全部', sub: `${BOOKS.length} 本` },
+  { key: 'aa',  label: 'AA 级', sub: '启蒙入门' },
+  { key: 'A',   label: 'A 级',  sub: '进阶学习' }
+];
+function levelCount(key) {
+  return key === 'all' ? BOOKS.length : BOOKS.filter(b => b.level === key).length;
+}
+function renderLevelFilter() {
+  const bar = $('#levelFilter');
+  bar.innerHTML = '';
+  LEVELS.forEach(lv => {
+    const btn = document.createElement('button');
+    btn.className = 'level-tab' + (state.level === lv.key ? ' active' : '');
+    btn.setAttribute('role', 'tab');
+    btn.setAttribute('aria-selected', state.level === lv.key ? 'true' : 'false');
+    btn.innerHTML = `<span class="lv-label">${lv.label}</span><span class="lv-sub">${lv.sub}</span>`;
+    btn.onclick = () => { state.level = lv.key; renderLevelFilter(); renderShelf(); };
+    bar.appendChild(btn);
+  });
+}
 function renderShelf() {
+  // 按当前级别过滤
+  const list = state.level === 'all' ? BOOKS : BOOKS.filter(b => b.level === state.level);
   const grid = $('#bookGrid');
   grid.innerHTML = '';
-  BOOKS.forEach(b => {
+  list.forEach(b => {
     const p = state.progress[b.id] || { done: [], stars: {} };
     const done = (p.done || []).length;
     const stars = Object.values(p.stars || {}).reduce((a, c) => a + c, 0);
@@ -121,7 +146,7 @@ function renderShelf() {
         <h3>${b.title}</h3>
         <div class="zh">${b.titleZh}</div>
         <div class="book-meta">
-          <span class="level-badge">Level ${b.level}</span>
+          <span class="level-badge ${b.level === 'aa' ? 'lv-aa' : 'lv-a'}">${b.level === 'aa' ? 'AA 启蒙' : 'A 进阶'}</span>
           <span class="book-progress-txt">已读 ${done}/${b.pages.length} 页</span>
         </div>
         <div class="progress-bar"><i style="width:${pct}%"></i></div>
@@ -129,7 +154,8 @@ function renderShelf() {
     card.onclick = () => openBook(b);
     grid.appendChild(card);
   });
-  $('#shelfStats').innerHTML = `你一共收集了 <b>${totalStars()}</b> 颗小星星！继续加油 🌟`;
+  const cnt = list.length;
+  $('#shelfStats').innerHTML = `当前级别 <b>${cnt}</b> 本书 · 你一共收集了 <b>${totalStars()}</b> 颗小星星！继续加油 🌟`;
 }
 
 /* ---------- 打开书 / 渲染页 ---------- */
@@ -568,4 +594,5 @@ document.addEventListener('visibilitychange', () => {
 
 /* ---------- 启动 ---------- */
 $('#autoPlay').textContent = autoBtnLabel(false);
+renderLevelFilter();
 renderShelf();

@@ -1,8 +1,9 @@
 /* 小树苗英语跟读 - 离线缓存 Service Worker */
-const CACHE = 'kids-reading-v4';
+const CACHE = 'kids-reading-v5';
 const BOOK_KEYS = [
   'shapes','spring','maria','carlos','bedtime','bake','rain','insect',
-  'snake','rabbits','icolor','bird','halloween','places'
+  'snake','rabbits','icolor','bird','halloween','places',
+  'plant','birds','fall','jungle','nap','winter','eggs','ocean','chicken','rainfair'
 ];
 const ASSETS = [
   './', './index.html', './css/style.css', './js/data.js', './js/app.js',
